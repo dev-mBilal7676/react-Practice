@@ -1,0 +1,32 @@
+body {
+  font-family: "Inter", sans-serif;
+}
+/* Simple animation for elements on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+.image {
+  width: 400px;
+  object-fit: cover;
+}
+.image2 {
+  width: 400px;
+  object-fit: cover;
+  height: 320px;
+}
+.image3 {
+  width: 3000px;
+  object-fit: cover;
+  justify-content: center;
+  align-items: center;
+  height: 500px;
+}
