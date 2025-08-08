@@ -1,61 +1,438 @@
-import React, { useState } from "react";
-import "./Weather.css";
+// useFormStatus Hook in React Js
 
-const App = () => {
-  const [city, setCity] = useState("");
-  const [weather, setWeather] = useState(null);
-  const [error, setError] = useState("");
+import { useFormStatus } from "react-dom";
 
-  const apiKey = "YOUR_API_KEY_HERE"; // Replace with your OpenWeatherMap API key
-
-  const getWeather = async () => {
-    if (!city) {
-      setError("Please enter a city name.");
-      return;
-    }
-
-    try {
-      const res = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
-      );
-      const data = await res.json();
-      if (data.cod === 200) {
-        setWeather(data);
-        setError("");
-      } else {
-        setError("City not found.");
-        setWeather(null);
-      }
-    } catch (err) {
-      setError("Something went wrong.");
-      setWeather(null);
-    }
+function App() {
+  const handleSubmit = async () => {
+    await new Promise((res) => setTimeout(res, 2000));
+    console.log("submit");
   };
 
+  function CustomerForm() {
+    const { pending } = useFormStatus();
+    console.log(pending);
+
+    return (
+      <div>
+        <input type="text" placeholder="Enter your name" />
+
+        <br />
+        <br />
+        <input type="text" placeholder="Enter your password" />
+
+        <br />
+        <br />
+        <button disabled={pending}>
+          {pending ? "Submiting..." : "Submit"}
+        </button>
+      </div>
+    );
+  }
   return (
-    <div className="container">
-      <h1>Weather App 🌦</h1>
-      <input
-        type="text"
-        placeholder="Enter city name"
-        value={city}
-        onChange={(e) => setCity(e.target.value)}
-      />
-      <button onClick={getWeather}>Get Weather</button>
-      {error && <p className="error">{error}</p>}
-      {weather && (
-        <div className="weather-info">
-          <h2>{weather.name}</h2>
-          <p>{weather.weather[0].description}</p>
-          <p>🌡 Temp: {weather.main.temp}°C</p>
-          <p>💧 Humidity: {weather.main.humidity}%</p>
-        </div>
-      )}
-    </div>
+    <>
+      <h1>useFormStatus Hook in React Js</h1>
+      <div
+        style={{
+          backgroundColor: "skyblue",
+          border: "2px solid #dd",
+          borderRadius: "10px",
+          margin: "30px",
+          padding: "10px",
+          width: "250px",
+          height: "270px",
+          textAlign: "center",
+        }}
+      >
+        <h3>Enter Yourself</h3>
+        <br />
+
+        <form action={handleSubmit}>
+          <CustomerForm />
+        </form>
+      </div>
+    </>
   );
-};
+}
 
 export default App;
+
+// // Call Parent component Function from child component
+// import User from "./User";
+// function App() {
+//   const displayName = (name) => {
+//     alert(name);
+//   };
+//   const getUser = () => {
+//     alert("get user function call");
+//   };
+//   return (
+//     <>
+//       <h1>Call Parent component Function from child component</h1>
+//       <User displayName={displayName} name="Muhammad Bilal" onClick={getUser} />
+//       <br /> <br />
+//       <User
+//         displayName={displayName}
+//         name="Muhammad Aliyan"
+//         onClick={getUser}
+//       />
+//       <br /> <br />
+//       <User displayName={displayName} name="Muhammad Awais" onClick={getUser} />
+//       <br /> <br />
+//       <User displayName={displayName} name="Ali" onClick={getUser} />
+//     </>
+//   );
+// }
+// export default App;
+
+// // useRef Hook in  React
+
+// import { useRef } from "react";
+// function App() {
+//   const nameRef = useRef();
+//   const passwordRef = useRef();
+//   const handleForm = (event) => {
+//     event.preventDefault();
+//     const name = document.querySelector("#name").value;
+//     const password = document.querySelector("#password").value;
+//     console.log(name, password);
+//   };
+//   const handleFormRef = (event) => {
+//     event.preventDefault();
+//     const name = nameRef.current.value;
+//     const password = passwordRef.current.value;
+//     console.log(password, name);
+//   };
+//   return (
+//     <>
+//       <h1>Uncontrolled Component</h1>
+//       <div
+//         style={{
+//           backgroundColor: "skyblue",
+//           border: "2px solid #dd",
+//           borderRadius: "10px",
+//           margin: "30px",
+//           padding: "10px",
+//           width: "250px",
+//           height: "270px",
+//           textAlign: "center",
+//         }}
+//       >
+//         <h3>Enter Yourself</h3>
+//         <br />
+
+//         <form action="" method="post" onSubmit={handleForm}>
+//           <input type="text" id="name" placeholder="Enter your name" />
+
+//           <br />
+//           <br />
+//           <input type="text" id="password" placeholder="Enter your password" />
+
+//           <br />
+//           <br />
+//           <button>Submit</button>
+//         </form>
+//       </div>
+//       <hr />
+//       <h1>Uncontrolled Component</h1>
+//       <form action="" method="post" onSubmit={handleFormRef}>
+//         <input
+//           type="text"
+//           ref={nameRef}
+//           id="nameRef"
+//           placeholder="enter your name"
+//         />
+//         <br />
+//         <br />
+//         <input
+//           type="text"
+//           ref={passwordRef}
+//           id="passwordRef"
+//           placeholder="enter your password"
+//         />
+//         <br />
+//         <br />
+//         <button>Submit with Ref</button>
+//       </form>
+//     </>
+//   );
+// }
+// export default App;
+
+// // useRef Hook in  React
+
+// import { useRef } from "react";
+// function App() {
+//   const inputRef = useRef(null);
+//   const h1Ref = useRef(null);
+//   const inputHandler = () => {
+//     console.log(inputRef);
+//     inputRef.current.focus();
+//     inputRef.current.style.color = "green";
+//     inputRef.current.placeholder = "enter password";
+//   };
+//   const h1handler = () => {
+//     h1Ref.current.focus();
+//     h1Ref.current.style.color = "green";
+//   };
+
+//   return (
+//     <>
+//       <h1>useRef Hook in React</h1>
+//       <input ref={inputRef} type="text" placeholder="Enter You Name" />
+//       <br />
+//       <br />
+//       <button onClick={inputHandler}>Focus on Input Field</button>
+//       <br />
+//       <br />
+//       <div>
+//         <h1 ref={h1Ref}>Hi, Introduce Yourself</h1>
+//         <br />
+//         <br />
+//         <input ref={h1Ref} type="text" placeholder="Enter Your Name" />
+//         <br />
+//         <br />
+
+//         <button onClick={h1handler}>Click Me!</button>
+//       </div>
+//     </>
+//   );
+// }
+// export default App;
+
+// // Add Boostrap with React Js
+// import { Button } from "react-bootstrap";
+// import { Alert, Nav, Navbar, Container, NavDropdown } from "react-bootstrap";
+// function App() {
+//   return (
+//     <>
+//       <h1>Add Boostrap with React Js </h1>
+
+//       <Navbar expand="lg" className="bg-body-tertiary">
+//         <Container>
+//           <Navbar.Brand href="#home">React-Bootstrap</Navbar.Brand>
+//           <Navbar.Toggle aria-controls="basic-navbar-nav" />
+//           <Navbar.Collapse id="basic-navbar-nav">
+//             <Nav className="me-auto">
+//               <Nav.Link href="#home">Home</Nav.Link>
+//               <Nav.Link href="#link">Link</Nav.Link>
+//               <NavDropdown title="Dropdown" id="basic-nav-dropdown">
+//                 <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>
+//                 <NavDropdown.Item href="#action/3.2">
+//                   Another action
+//                 </NavDropdown.Item>
+//                 <NavDropdown.Item href="#action/3.3">
+//                   Something
+//                 </NavDropdown.Item>
+//                 <NavDropdown.Divider />
+//                 <NavDropdown.Item href="#action/3.4">
+//                   Separated link
+//                 </NavDropdown.Item>
+//               </NavDropdown>
+//             </Nav>
+//           </Navbar.Collapse>
+//         </Container>
+//       </Navbar>
+
+//       <Button variant="danger">Hello</Button>
+//       <Alert variant="success">Hello, Bootstrap </Alert>
+//     </>
+//   );
+// }
+// export default App;
+
+// Style Component with React Js
+// import styled from "styled-components";
+// function App() {
+//   // const Heading = styled.h1`
+//   //   color: green;
+//   //   border: 1px solid red;
+//   //   border-radius: 10px;
+//   //   margin: 10px;
+//   //   padding: 10px;
+//   // `;
+//   const Heading = styled.h1({
+//     color: "green",
+//     border: "1px solid red",
+//     borderRadius: "10px",
+//     margin: "10px",
+//     padding: "10px",
+//   });
+
+//   const Button = styled.button`
+//     color: red;
+//     width: 130px;
+//     height: 30px;
+//     margin: 5px;
+//   `;
+//   return (
+//     <>
+//       <h1>Styled Components with React Js </h1>
+//       <Heading>Hello Heading 1</Heading>
+//       <Heading>Hello Heading 2</Heading>
+//       <Heading>Hello Heading 3</Heading>
+//       <Heading>Hello Heading 4</Heading>
+//       <Heading>Hello Heading 5</Heading>
+//       <Button>Login</Button>
+//     </>
+//   );
+// }
+// export default App;
+
+// Style with CSS Module in React Js
+
+// import UserProfile from "./UserProfile";
+// function App() {
+//   return (
+//     <>
+//       <h1>Style with CSS Module in React Js</h1>
+//       <UserProfile />
+//     </>
+//   );
+// }
+// export default App;
+
+// External styling
+// import "./CSS/Style.css";
+// function App() {
+//   return (
+//     <>
+//       <h1 className="heading">External Styling</h1>
+//       <div className="container">
+//         {/* -----CARD 1----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/*-----CARD2----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/*-----CARD3----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/* -----CARD4----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/* -----CARD5----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/*-----CARD6----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/* -----CARD7----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/* -----CARD8----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/* -----CARD9----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//         {/* -----CARD10----- */}
+//         <div className="user-card">
+//           <div>
+//             <img
+//               className="img-style"
+//               src="https://www.w3schools.com/howto/img_avatar.png"
+//             />
+//             <div className="text-wrap">
+//               <h4>Muhammad Bilal</h4>
+//               <h4>Web Developer</h4>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//     </>
+//   );
+// }
+// export default App;
 
 // //Inline Styling in React JS
 // import { useState } from "react";
