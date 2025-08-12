@@ -1,60 +1,154 @@
-// useFormStatus Hook in React Js
-
-import { useFormStatus } from "react-dom";
-
+//useId Hook  in React Js
+import Hooks from "./Hooks";
 function App() {
-  const handleSubmit = async () => {
-    await new Promise((res) => setTimeout(res, 2000));
-    console.log("submit");
-  };
-
-  function CustomerForm() {
-    const { pending } = useFormStatus();
-    console.log(pending);
-
-    return (
-      <div>
-        <input type="text" placeholder="Enter your name" />
-
-        <br />
-        <br />
-        <input type="text" placeholder="Enter your password" />
-
-        <br />
-        <br />
-        <button disabled={pending}>
-          {pending ? "Submiting..." : "Submit"}
-        </button>
-      </div>
-    );
-  }
+ 
   return (
-    <>
-      <h1>useFormStatus Hook in React Js</h1>
-      <div
-        style={{
-          backgroundColor: "skyblue",
-          border: "2px solid #dd",
-          borderRadius: "10px",
-          margin: "30px",
-          padding: "10px",
-          width: "250px",
-          height: "270px",
-          textAlign: "center",
-        }}
-      >
-        <h3>Enter Yourself</h3>
-        <br />
-
-        <form action={handleSubmit}>
-          <CustomerForm />
-        </form>
-      </div>
-    </>
+    <div >
+     <Hooks /> 
+     <Hooks />
+    </div>
   );
 }
-
 export default App;
+
+
+
+
+
+// //useActionState Hook in React
+// import Hooks from "./Hooks";
+// function App() {
+ 
+//   return (
+//     <div >
+//      <Hooks />
+//     </div>
+//   );
+// }
+// export default App;
+
+
+
+// //Updating Objects in State
+// import User from "./User";
+// function App() {
+ 
+//   return (
+//     <div >
+//      <User />
+//     </div>
+//   );
+// }
+// export default App;
+
+
+
+// // Lifting State Up in React Js
+// import { useState } from "react";
+// import User from "./User";
+// import UserProfile from "./UserProfile";
+
+// function App() {
+//   const [user, setUser] = useState("");
+//   return (
+//     <div
+//       style={{
+//         color: "gray",
+//         margin: "50px",
+//         borderRadius: "10px",
+//         border: "2px solid black",
+//         backgroundColor: "#dddd",
+//         width: "500px",
+//         height: "auto",
+//         padding: "50px",
+//       }}
+//     >
+//       <User setUser={setUser} />
+//       <UserProfile user={user} />
+//     </div>
+//   );
+// }
+// export default App;
+
+// //Drived State in React Js
+// import User from "./User.jsx";
+// function App() {
+//   return (
+//     <>
+//       <User />
+//     </>
+//   );
+// }
+// export default App;
+
+// //use Transition Hook in React Js
+// import Hooks from "./Hooks.jsx";
+// function App() {
+//   return (
+//     <>
+//       <Hooks />
+//     </>
+//   );
+// }
+// export default App;
+
+// // useFormStatus Hook in React Js
+
+// import { useFormStatus } from "react-dom";
+
+// function App() {
+//   const handleSubmit = async () => {
+//     await new Promise((res) => setTimeout(res, 2000));
+//     console.log("submit");
+//   };
+
+//   function CustomerForm() {
+//     const { pending } = useFormStatus();
+//     console.log(pending);
+
+//     return (
+//       <div>
+//         <input type="text" placeholder="Enter your name" />
+
+//         <br />
+//         <br />
+//         <input type="text" placeholder="Enter your password" />
+
+//         <br />
+//         <br />
+//         <button disabled={pending}>
+//           {pending ? "Submiting..." : "Submit"}
+//         </button>
+//       </div>
+//     );
+//   }
+//   return (
+//     <>
+//       <h1>useFormStatus Hook in React Js</h1>
+//       <div
+//         style={{
+//           backgroundColor: "skyblue",
+//           border: "2px solid #dd",
+//           borderRadius: "10px",
+//           margin: "30px",
+//           padding: "10px",
+//           width: "250px",
+//           height: "270px",
+//           textAlign: "center",
+//         }}
+//       >
+//         <h3>Enter Yourself</h3>
+//         <br />
+
+//         <form action={handleSubmit}>
+//           <CustomerForm />
+//         </form>
+//       </div>
+//     </>
+//   );
+// }
+
+// export default App;
 
 // // Call Parent component Function from child component
 // import User from "./User";
